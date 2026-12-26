@@ -1,11 +1,1712 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIM Santri - Pondok Pesantren Tahfidh Anak Nur Yanbu&#39;ul Furqon Tersobo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F2F7F5;
+      --surface: #FFFFFF;
+      --muted: #EAF2EE;
+      --line: #D6E4DE;
+      --ink: #11241E;
+      --ink-2: #3E5950;
+      --ink-3: #60786F;
+      --brand: #047857;
+      --brand-2: #0E7490;
+      --brand-hover: #065F46;
+      --brand-soft: #E6F4EF;
+      --warn: #B45309;
+      --danger: #B91C1C;
+      --grad: linear-gradient(135deg, #064E3B 0%, #0F766E 55%, #0E7490 100%);
+      --grad-btn: linear-gradient(135deg, #047857 0%, #0E7490 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 0% 0%, rgba(16,185,129,0.10), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 100% 0%, rgba(14,165,233,0.10), transparent 55%);
+      background-attachment: fixed;
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    h1, h2, h3, .display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .arabic { font-family: 'Amiri', 'Traditional Arabic', serif; direction: rtl; text-align: right; line-height: 2; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .hidden { display: none !important; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Running Text Ticker */
+    .marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(90deg, #06382B 0%, #0B4A4A 50%, #0C4A6E 100%);
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      align-items: center;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      animation: sim-scroll 38s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track,
+    .marquee-wrap:active .marquee-track { animation-play-state: paused; }
+    @keyframes sim-scroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; flex-wrap: wrap; width: auto; padding: 0 12px; }
+    }
+    .c-em { color: #6EE7B7; }
+    .c-am { color: #FCD34D; }
+    .c-cy { color: #A5F3FC; }
+    .c-ro { color: #FECDD3; }
+    .c-li { color: #D9F99D; }
+    .c-sk { color: #BAE6FD; }
+
+    /* Auth */
+    .auth-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #EEF8F4 0%, #F2F7F5 50%, #EBF4FA 100%);
+    }
+    .auth-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 28px rgba(6,78,59,0.08);
+    }
+    .auth-hero {
+      background: var(--grad);
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .auth-hijri {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #FDE68A;
+      font-weight: 600;
+    }
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      background: var(--muted);
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 9px 6px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--brand-hover);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #BBD0C7;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(4,120,87,0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid #BBD0C7;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--muted); }
+    .btn-primary {
+      background: var(--grad-btn);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.94; background: var(--grad-btn); }
+    .btn-white {
+      background: #fff;
+      border-color: transparent;
+      color: var(--brand-hover);
+    }
+    .btn-white:hover { background: #ECFDF5; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.16);
+      border-color: rgba(255,255,255,0.28);
+      color: #fff;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.25); }
+    .btn-full { width: 100%; padding: 11px 16px; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+    }
+    .alert-err { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+    .alert-ok { background: var(--brand-soft); border-color: #A7F3D0; color: var(--brand-hover); }
+
+    /* App Shell */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--grad-btn);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .nav-strip {
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 12px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .nav-strip button {
+      border: none;
+      background: transparent;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-strip button.active {
+      background: var(--grad-btn);
+      color: #fff;
+      font-weight: 600;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 18px 14px 64px; }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: var(--grad);
+      color: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero-banner h2 { font-size: 22px; line-height: 1.25; }
+    .hero-sub { font-size: 13px; color: rgba(236,253,245,0.88); margin-top: 4px; }
+    .hero-kicker { font-size: 12px; color: #A7F3D0; font-weight: 600; margin-bottom: 4px; }
+
+    /* Cards & Grids */
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 820px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 860px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--line);
+    }
+    .kpi-em { background: linear-gradient(135deg, #FFFFFF 0%, #E9F7F1 100%); border-color: #BFE2D5; }
+    .kpi-te { background: linear-gradient(135deg, #FFFFFF 0%, #EEF7FA 100%); border-color: #C9E1EA; }
+    .kpi-am { background: linear-gradient(135deg, #FFFFFF 0%, #FFF8EC 100%); border-color: #ECDFC2; }
+    .kpi-label { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+    .kpi-value { font-size: 26px; font-weight: 700; margin-top: 4px; }
+
+    /* Islamic Daily Cards */
+    .isl-card {
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .isl-ayat { background: linear-gradient(135deg, #FFFFFF 0%, #E6F6F0 100%); border: 1px solid #CBE4DB; }
+    .isl-hadits { background: linear-gradient(135deg, #FFFFFF 0%, #E6F3F9 100%); border: 1px solid #C9E1EA; }
+    .isl-ulama { background: linear-gradient(135deg, #FFFFFF 0%, #FEF4E1 100%); border: 1px solid #ECDDBB; }
+    .isl-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; }
+    .isl-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      font-size: 12px;
+    }
+
+    /* Calendar Grid */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .cal-head { text-align: center; font-size: 12px; font-weight: 700; padding: 6px 0; color: var(--ink-3); }
+    .cal-cell {
+      min-height: 62px;
+      border: 1px solid #E4EDE9;
+      border-radius: 10px;
+      padding: 6px;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+    .cal-cell.today { background: #E6F4EF; border-color: var(--brand); }
+    .cal-cell.selected { background: var(--grad-btn); color: #fff; border-color: transparent; }
+    .cal-cell.holiday { background: #FFF9ED; border-color: #E7C986; }
+    .cal-cell.selected .cal-hijri, .cal-cell.selected .cal-pas { color: rgba(255,255,255,0.9); }
+    .cal-top { display: flex; justify-content: space-between; align-items: baseline; width: 100%; }
+    .cal-g { font-size: 14px; font-weight: 700; }
+    .cal-hijri { font-size: 11px; color: #0F766E; font-weight: 600; }
+    .cal-pas { font-size: 10px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Subtabs & Tasbih */
+    .subtabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 14px; }
+    .subtabs button {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .subtabs button.active { background: var(--grad-btn); color: #fff; border-color: transparent; }
+    .tasbih-box {
+      background: var(--grad);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .tasbih-btn {
+      width: 170px;
+      height: 170px;
+      border-radius: 999px;
+      border: 6px solid #FCD34D;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s;
+    }
+    .tasbih-btn:active { transform: scale(0.95); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 11px; border-bottom: 1px solid var(--muted); vertical-align: middle; }
+    th { background: var(--bg); font-size: 12px; font-weight: 600; color: var(--ink-3); border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td.num, th.num { text-align: right; }
+
+    .cam-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .cam-box video, .cam-box img { width: 100%; height: 100%; object-fit: cover; }
+    .cam-box video { transform: scaleX(-1); }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .section-head h2 { font-size: 17px; }
+    .muted { color: var(--ink-3); font-size: 12px; }
+    .status-ok { color: var(--brand); font-weight: 600; }
+    .status-warn { color: var(--warn); font-weight: 600; }
+    .status-err { color: var(--danger); font-weight: 600; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { border: none; padding: 0; }
+    }
+  </style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body>
+  <!-- AUTH SCREEN -->
+  <div id="authScreen" class="auth-shell">
+    <div class="marquee-wrap">
+      <div class="marquee-track" id="loginMarquee"></div>
+    </div>
+
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-hero">
+          <div class="brand-row">
+            <div class="brand-mark">S</div>
+            <div style="min-width:0;">
+              <div class="display" style="font-size:17px;font-weight:700;">SIM Santri</div>
+              <div style="font-size:12px;color:#D1FAE5;" id="pondokLabel">Pondok Pesantren Tahfidh Anak Nur Yanbu&#39;ul Furqon Tersobo</div>
+            </div>
+          </div>
+          <div class="auth-hijri">
+            <span id="authHijriDate">Memuat Hijriah...</span>
+            <span id="authPasaran" style="color:#A5F3FC;"></span>
+          </div>
+        </div>
+
+        <div id="authAlert" class="alert hidden"></div>
+
+        <!-- First-Run Admin Induk Setup -->
+        <form id="bootstrapForm" class="hidden">
+          <h2 style="font-size:19px;margin-bottom:4px;">Aktivasi Admin Induk Pondok</h2>
+          <p class="muted" style="margin-bottom:14px;">Buat akun Admin Induk pertama yang mengontrol seluruh data ustadz dan santri di tab <b>Users</b> Google Sheets.</p>
+          <div class="field"><label>Nama Admin Induk</label><input id="bsName" required value="Admin Induk Pondok" /></div>
+          <div class="field"><label>Username Admin Induk</label><input id="bsUser" required value="admin" /></div>
+          <div class="field"><label>Kata Sandi (min. 6 karakter)</label><input id="bsPass" type="password" required minlength="6" placeholder="Buat kata sandi" /></div>
+          <button type="submit" class="btn btn-primary btn-full" id="bsBtn">Aktifkan Admin Induk &amp; Masuk</button>
+        </form>
+
+        <!-- Login Form -->
+        <div id="loginBox" class="hidden">
+          <h2 style="font-size:19px;">Masuk ke Sistem</h2>
+          <div class="segmented">
+            <button type="button" id="roleAdminBtn" class="active">Admin Induk</button>
+            <button type="button" id="roleUstadzBtn">Ustadz</button>
+            <button type="button" id="roleSantriBtn">Santri</button>
+          </div>
+          <form id="loginForm">
+            <div class="field">
+              <label id="loginUserLabel">Username Admin Induk</label>
+              <input id="loginUser" required placeholder="Masukkan username admin" />
+            </div>
+            <div class="field">
+              <label>Kata Sandi</label>
+              <input id="loginPass" type="password" required placeholder="Masukkan kata sandi" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="loginBtn">Masuk</button>
+          </form>
+        </div>
+
+        <div id="authLoading" class="muted" style="text-align:center;padding:18px 0;">Menghubungkan ke Google Sheets...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appScreen" class="hidden">
+    <header class="topbar no-print">
+      <div class="topbar-left">
+        <div class="brand-dot">S</div>
+        <div style="min-width:0;">
+          <div class="display" style="font-size:15px;font-weight:700;white-space:nowrap;">SIM Santri</div>
+          <div class="muted" id="topUserInfo" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+        </div>
+      </div>
+      <div class="row-actions">
+        <button class="btn" id="refreshBtn" type="button">Muat Ulang</button>
+        <button class="btn" id="logoutBtn" type="button">Keluar</button>
+      </div>
+    </header>
+
+    <nav class="nav-strip no-print" id="navStrip"></nav>
+
+    <main class="container">
+      <div id="appAlert" class="alert hidden no-print"></div>
+
+      <!-- TAB: RINGKASAN -->
+      <section id="tab-dashboard">
+        <div class="hero-banner">
+          <div>
+            <div class="hero-kicker" id="dashHijriLabel">Memuat tanggal Hijriah...</div>
+            <h2 id="dashWelcomeTitle">Assalamu'alaikum</h2>
+            <div class="hero-sub" id="dashWelcomeSub">Pondok Pesantren Tahfidh Anak Nur Yanbu&#39;ul Furqon Tersobo</div>
+          </div>
+          <div class="row-actions">
+            <button class="btn btn-ghost" type="button" onclick="switchTab('kalender')">Kalender Hijriah</button>
+            <button class="btn btn-white" type="button" onclick="switchTab('absensi')">Absen Selfie</button>
+          </div>
+        </div>
+
+        <!-- Daily Ayat / Hadits / Nasehat Ulama Strip -->
+        <div class="section-head" style="margin-top:4px;">
+          <h2>Inspirasi Islami Hari Ini</h2>
+          <div class="row-actions">
+            <button class="btn" type="button" id="cycleIslamicBtn">Ganti Bacaan</button>
+            <button class="btn btn-primary" type="button" onclick="switchTab('islami')">Menu Islami</button>
+          </div>
+        </div>
+        <div class="grid-3" id="dailyIslamicGrid"></div>
+
+        <div class="grid-kpi" id="kpiGrid"></div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>Absensi Terbaru</h2>
+            <button class="btn btn-primary" type="button" onclick="switchTab('absensi')">Ambil Absen Selfie</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Santri</th><th>Tanggal &amp; Jam</th><th>Sesi</th><th>Status</th><th>WA Wali</th></tr>
+              </thead>
+              <tbody id="dashAttBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: KALENDER HIJRIAH -->
+      <section id="tab-kalender" class="hidden">
+        <div class="hero-banner">
+          <div>
+            <div class="hero-kicker">Kalender Hijriah &amp; Pasaran Jawa · Referensi NU Online (LF PBNU)</div>
+            <h2 id="calTitle">Memuat Kalender...</h2>
+            <div class="hero-sub" id="calHijriSpan"></div>
+          </div>
+          <div class="row-actions">
+            <a href="https://islam.nu.or.id" target="_blank" rel="noreferrer" class="btn btn-ghost">Buka NU Online</a>
+            <button type="button" class="btn btn-white" id="calTodayBtn">Hari Ini</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-head">
+              <div class="row-actions">
+                <button type="button" class="btn" id="calPrevBtn">&larr;</button>
+                <b id="calNavLabel" style="min-width:130px;text-align:center;"></b>
+                <button type="button" class="btn" id="calNextBtn">&rarr;</button>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="btn" id="calOffMinus" onclick="setHijriOffset(-1)">-1 H</button>
+                <button type="button" class="btn btn-primary" id="calOffZero" onclick="setHijriOffset(0)">Standar</button>
+                <button type="button" class="btn" id="calOffPlus" onclick="setHijriOffset(1)">+1 H</button>
+              </div>
+            </div>
+            <div class="cal-grid" style="margin-bottom:6px;">
+              <div class="cal-head" style="color:#B91C1C;">Min</div>
+              <div class="cal-head">Sen</div>
+              <div class="cal-head">Sel</div>
+              <div class="cal-head">Rab</div>
+              <div class="cal-head">Kam</div>
+              <div class="cal-head" style="color:#047857;">Jum</div>
+              <div class="cal-head">Sab</div>
+            </div>
+            <div class="cal-grid" id="calDaysGrid"></div>
+            <div class="muted" id="calSource" style="margin-top:10px;"></div>
+          </div>
+
+          <div>
+            <div class="card" style="background:var(--grad);color:#fff;border:none;" id="calSelectedCard"></div>
+            <div class="card">
+              <div class="section-head">
+                <h2>Jadwal Sholat Hari Ini</h2>
+                <span class="muted">Prembun, Kebumen</span>
+              </div>
+              <div id="calPrayerList"></div>
+            </div>
+            <div class="card">
+              <div class="section-head"><h2>Peringatan Bulan Ini</h2></div>
+              <div id="calHolidayList" class="muted"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: MENU ISLAMI -->
+      <section id="tab-islami" class="hidden">
+        <div class="hero-banner">
+          <div>
+            <div class="hero-kicker">Pojok Amalan &amp; Khazanah Pesantren</div>
+            <h2>Menu Islami Santri &amp; Ustadz</h2>
+            <div class="hero-sub">Doa harian, shalawat, tasbih digital, jadwal sholat Prembun Kebumen, arah kiblat, dan arsip ayat, hadits, serta nasehat ulama.</div>
+          </div>
+          <a href="https://islam.nu.or.id" target="_blank" rel="noreferrer" class="btn btn-ghost">Pustaka NU Online</a>
+        </div>
+
+        <div class="subtabs">
+          <button type="button" class="active" id="islSub-doa" onclick="switchIslamicSub('doa')">Doa &amp; Shalawat</button>
+          <button type="button" id="islSub-tasbih" onclick="switchIslamicSub('tasbih')">Tasbih Digital</button>
+          <button type="button" id="islSub-sholat" onclick="switchIslamicSub('sholat')">Jadwal Sholat &amp; Kiblat</button>
+          <button type="button" id="islSub-khazanah" onclick="switchIslamicSub('khazanah')">Ayat, Hadits &amp; Ulama</button>
+        </div>
+
+        <div id="islPanel-doa"></div>
+
+        <div id="islPanel-tasbih" class="hidden">
+          <div class="grid-2">
+            <div class="card">
+              <h2 style="font-size:16px;margin-bottom:10px;">Pilih Bacaan Dzikir</h2>
+              <div id="tasbihPresetList"></div>
+            </div>
+            <div class="tasbih-box">
+              <div>
+                <div class="arabic" id="tasbihArabic" style="font-size:30px;color:#FCD34D;text-align:center;"></div>
+                <div id="tasbihLabel" style="font-size:15px;font-weight:700;margin-top:4px;"></div>
+                <div id="tasbihMeaning" style="font-size:12px;color:#D1FAE5;"></div>
+              </div>
+              <button type="button" class="tasbih-btn" id="tasbihTapBtn">
+                <div class="display tabular" id="tasbihCount" style="font-size:48px;font-weight:700;line-height:1;">0</div>
+                <div style="font-size:12px;color:#D1FAE5;margin-top:4px;" id="tasbihTargetTxt">Ketuk · Target 33</div>
+              </button>
+              <div class="row-actions" style="justify-content:center;">
+                <button type="button" class="btn btn-ghost" onclick="setTasbihTarget(33)">33x</button>
+                <button type="button" class="btn btn-ghost" onclick="setTasbihTarget(99)">99x</button>
+                <button type="button" class="btn btn-ghost" onclick="setTasbihTarget(100)">100x</button>
+                <button type="button" class="btn btn-ghost" onclick="setTasbihTarget(0)">Bebas</button>
+                <button type="button" class="btn btn-white" id="tasbihResetBtn">Reset</button>
+              </div>
+              <div style="font-size:12px;color:#D1FAE5;" id="tasbihRoundTxt">Putaran selesai: 0</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="islPanel-sholat" class="hidden">
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-head">
+                <h2>Jadwal Sholat (WIB)</h2>
+                <span class="muted">Prembun, Kebumen</span>
+              </div>
+              <div id="hubPrayerList"></div>
+            </div>
+            <div class="card" style="text-align:center;">
+              <h2 style="font-size:17px;margin-bottom:4px;">Arah Kiblat</h2>
+              <div class="muted" style="margin-bottom:14px;">Tersobo, Prembun, Kebumen</div>
+              <svg viewBox="0 0 200 200" style="width:185px;height:185px;margin:0 auto 10px;display:block;">
+                <circle cx="100" cy="100" r="88" fill="#F2F9F7" stroke="#CBE0D8" stroke-width="2" />
+                <circle cx="100" cy="100" r="70" fill="none" stroke="#DCECE6" stroke-width="1" stroke-dasharray="4 4" />
+                <text x="100" y="25" text-anchor="middle" fill="#047857" font-size="12" font-weight="700">U</text>
+                <text x="100" y="185" text-anchor="middle" fill="#60786F" font-size="12" font-weight="600">S</text>
+                <text x="180" y="104" text-anchor="middle" fill="#60786F" font-size="12" font-weight="600">T</text>
+                <text x="20" y="104" text-anchor="middle" fill="#60786F" font-size="12" font-weight="600">B</text>
+                <g transform="rotate(294.7 100 100)">
+                  <line x1="100" y1="100" x2="100" y2="34" stroke="#047857" stroke-width="5" stroke-linecap="round" />
+                  <polygon points="100,24 91,42 109,42" fill="#0E7490" />
+                  <rect x="94" y="94" width="12" height="12" rx="2" fill="#11241E" />
+                </g>
+              </svg>
+              <div class="display tabular" style="font-size:22px;font-weight:700;color:var(--brand-hover);">294,7° Barat Laut</div>
+              <div class="muted">Sudut azimuth menuju Ka'bah (Makkah Al-Mukarramah)</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="islPanel-khazanah" class="hidden"></div>
+      </section>
+
+      <!-- TAB: ABSENSI SELFIE -->
+      <section id="tab-absensi" class="hidden">
+        <div class="grid-2">
+          <div class="card">
+            <h2 style="font-size:17px;margin-bottom:12px;">Kamera Selfie</h2>
+            <div class="cam-box">
+              <video id="camVideo" playsinline muted class="hidden"></video>
+              <img id="camPreview" alt="Preview Selfie" class="hidden" />
+              <div id="camPlaceholder" class="muted" style="text-align:center;padding:16px;">Klik Buka Kamera atau Unggah Foto selfie</div>
+            </div>
+            <canvas id="camCanvas" class="hidden"></canvas>
+            <div class="row-actions">
+              <button class="btn btn-primary" type="button" id="openCamBtn">Buka Kamera</button>
+              <button class="btn btn-primary hidden" type="button" id="snapCamBtn">Ambil Foto</button>
+              <button class="btn hidden" type="button" id="retakeCamBtn">Foto Ulang</button>
+              <label class="btn" style="margin:0;">
+                Unggah Foto
+                <input type="file" accept="image/*" capture="user" id="uploadSelfieInput" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:17px;margin-bottom:12px;">Form Absensi</h2>
+            <form id="attForm">
+              <div class="field" id="attSantriWrap">
+                <label>Pilih Santri</label>
+                <select id="attSantri"></select>
+              </div>
+              <div class="field">
+                <label>Sesi Kegiatan</label>
+                <select id="attSession">
+                  <option>Subuh</option>
+                  <option>Dhuha / Sekolah</option>
+                  <option>Ashar</option>
+                  <option>Maghrib / Tahfidz</option>
+                  <option>Isya</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Status</label>
+                <select id="attStatus">
+                  <option>Hadir</option>
+                  <option>Terlambat</option>
+                  <option>Izin</option>
+                  <option>Sakit</option>
+                  <option>Alpha</option>
+                </select>
+              </div>
+              <div class="field"><label>Lokasi</label><input id="attLocation" value="Masjid Utama Putra" /></div>
+              <div class="field"><label>Catatan (opsional)</label><input id="attNote" placeholder="Keterangan tambahan" /></div>
+              <button type="submit" class="btn btn-primary btn-full" id="attSubmitBtn">Simpan Absensi &amp; Kirim WA</button>
+            </form>
+            <div id="attWaBox" class="alert alert-ok hidden" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head"><h2>Riwayat Absensi</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Foto</th><th>Santri</th><th>Tanggal &amp; Jam</th><th>Sesi</th><th>Status</th><th>Lokasi</th><th>WA</th></tr>
+              </thead>
+              <tbody id="attTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: KELOLA USTADZ (KHUSUS ADMIN INDUK) -->
+      <section id="tab-ustadz" class="hidden">
+        <div class="card">
+          <div class="section-head"><h2>Tambah Akun Ustadz Pembina</h2></div>
+          <form id="ustadzForm" class="grid-2">
+            <div class="field"><label>Nama Lengkap Ustadz</label><input id="uName" required placeholder="Contoh: Ust. Ahmad Fauzi" /></div>
+            <div class="field"><label>Username / NIP Login</label><input id="uUser" required placeholder="Contoh: ustadz_ahmad" /></div>
+            <div class="field"><label>No. HP / WhatsApp</label><input id="uPhone" placeholder="62812xxxx" /></div>
+            <div class="field"><label>Jabatan / Halaqah</label><input id="uTitle" value="Ustadz Pembina" placeholder="Contoh: Musyrif Kelas 7 MTs" /></div>
+            <div class="field"><label>Kata Sandi Awal (min. 6 karakter)</label><input id="uPass" type="password" required minlength="6" placeholder="Minimal 6 karakter" /></div>
+            <div class="field" style="display:flex;align-items:flex-end;">
+              <button type="submit" class="btn btn-primary btn-full" id="uSubmitBtn">Simpan Akun Ustadz</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-head"><h2>Daftar Ustadz Pembina</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Nama &amp; Jabatan</th><th>Username / NIP</th><th>No. HP / WA</th><th class="num">Santri Binaan</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="ustadzTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SANTRI -->
+      <section id="tab-santri" class="hidden">
+        <div class="card">
+          <div class="section-head">
+            <h2 id="santriFormTitle">Input Data Induk Santri</h2>
+            <div class="row-actions">
+              <button type="button" class="btn hidden" id="sCancelEditBtn">Batal Edit</button>
+              <label class="btn" style="margin:0;">
+                Impor CSV
+                <input type="file" accept=".csv,text/csv" id="importSantriCsv" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <form id="santriForm" class="grid-2">
+            <input type="hidden" id="sEditId" />
+            <div class="field"><label>NIS</label><input id="sNis" required placeholder="2025009" /></div>
+            <div class="field"><label>Nama Lengkap</label><input id="sName" required /></div>
+            <div class="field"><label>Jenis Kelamin</label><select id="sGender"><option value="L">Putra (L)</option><option value="P">Putri (P)</option></select></div>
+            <div class="field"><label>Tanggal Lahir</label><input id="sBirthDate" type="date" /></div>
+            <div class="field"><label>Kelas</label><select id="sKelas" required>
+              <option>Kelas 1 SD</option><option>Kelas 2 SD</option><option>Kelas 3 SD</option>
+              <option>Kelas 4 SD</option><option>Kelas 5 SD</option><option>Kelas 6 SD</option>
+              <option>Kelas 7 MTs</option><option>Kelas 8 MTs</option><option>Kelas 9 MTs</option>
+              <option>Kelas 10 MAN</option><option>Kelas 11 MAN</option><option>Kelas 12 MAN</option>
+            </select></div>
+            <div class="field"><label>Kamar / Asrama</label><input id="sKamar" value="Asrama Putra 01" /></div>
+            <div class="field"><label>Nama Wali</label><input id="sParentName" required /></div>
+            <div class="field"><label>No. WA Wali</label><input id="sParentPhone" required placeholder="62812xxxx" /></div>
+            <div class="field"><label>Alamat Rumah</label><input id="sAddress" placeholder="Desa / Kecamatan / Kabupaten" /></div>
+            <div class="field"><label>Hafalan (Juz)</label><input id="sHafalan" type="number" min="0" max="30" value="0" /></div>
+            <div class="field"><label>Status</label><select id="sStatus"><option>Aktif</option><option>Cuti</option><option>Alumni</option></select></div>
+            <div class="field hidden" id="sUstadzWrap"><label>Ustadz Pengampu</label><select id="sUstadz"><option value="">-- Belum ditugaskan --</option></select></div>
+            <div class="field" id="sPassWrap"><label>Kata Sandi Login Santri (min. 6)</label><input id="sPass" type="password" minlength="6" placeholder="Opsional" /></div>
+            <div class="field" style="display:flex;align-items:flex-end;">
+              <button type="submit" class="btn btn-primary btn-full" id="sSubmitBtn">Simpan Data Induk ke Sheets</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-head"><h2>Data Induk Santri</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>NIS</th><th>Nama &amp; Tgl Lahir</th><th>Kelas</th><th>Pengampu</th><th>Wali &amp; WA</th><th>Alamat</th><th class="num">Hafalan</th><th>Status</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="santriTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: NILAI -->
+      <section id="tab-nilai" class="hidden">
+        <div class="card" id="gradeFormCard">
+          <div class="section-head"><h2>Input Nilai Santri</h2></div>
+          <form id="gradeForm" class="grid-2">
+            <div class="field"><label>Santri</label><select id="gSantri"></select></div>
+            <div class="field"><label>Mata Pelajaran</label><input id="gSubject" required value="Tahfidz Al-Quran" /></div>
+            <div class="field"><label>Kategori</label><select id="gCat"><option>Tahfidz</option><option>Diniyah</option><option>Umum</option><option>Akhlak</option></select></div>
+            <div class="field"><label>Semester</label><input id="gSem" value="Ganjil 2026/2027" /></div>
+            <div class="field"><label>Nilai Tugas (30%)</label><input id="gTugas" type="number" min="0" max="100" value="85" /></div>
+            <div class="field"><label>Nilai UTS (30%)</label><input id="gUts" type="number" min="0" max="100" value="84" /></div>
+            <div class="field"><label>Nilai UAS (40%)</label><input id="gUas" type="number" min="0" max="100" value="88" /></div>
+            <div class="field"><label>Catatan Ustadz</label><input id="gNote" placeholder="Catatan perkembangan" /></div>
+            <div class="field"><button type="submit" class="btn btn-primary btn-full" id="gSubmitBtn">Simpan Nilai</button></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-head"><h2>Rekap Nilai</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Santri</th><th>Mapel</th><th>Kategori</th><th class="num">Tugas</th><th class="num">UTS</th><th class="num">UAS</th><th class="num">Akhir</th><th class="num">Predikat</th></tr>
+              </thead>
+              <tbody id="gradeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: KEUANGAN -->
+      <section id="tab-keuangan" class="hidden">
+        <div class="card" id="finFormCard">
+          <div class="section-head"><h2>Catat Tagihan / Pembayaran Bulanan</h2></div>
+          <form id="finForm" class="grid-2">
+            <div class="field"><label>Santri</label><select id="fSantri"></select></div>
+            <div class="field"><label>Bulan (YYYY-MM)</label><input id="fMonth" type="month" required /></div>
+            <div class="field"><label>SPP (Rp)</label><input id="fSpp" type="number" min="0" value="450000" /></div>
+            <div class="field"><label>Uang Makan (Rp)</label><input id="fMakan" type="number" min="0" value="350000" /></div>
+            <div class="field"><label>Uang Saku (Rp)</label><input id="fSaku" type="number" min="0" value="150000" /></div>
+            <div class="field"><label>Lainnya (Rp)</label><input id="fOther" type="number" min="0" value="0" /></div>
+            <div class="field"><label>Nominal Dibayar (Rp)</label><input id="fPaid" type="number" min="0" value="950000" /></div>
+            <div class="field"><label>Metode</label><select id="fMethod"><option>Transfer Bank</option><option>QRIS</option><option>Tunai</option></select></div>
+            <div class="field"><button type="submit" class="btn btn-primary btn-full" id="fSubmitBtn">Simpan Keuangan &amp; Kirim WA</button></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-head"><h2>Rekap Keuangan Bulanan</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Santri</th><th>Bulan</th><th class="num">Total</th><th class="num">Bayar</th><th>Status</th><th>WA</th></tr>
+              </thead>
+              <tbody id="finTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: LAPORAN & WA -->
+      <section id="tab-laporan" class="hidden">
+        <div class="card">
+          <div class="section-head no-print">
+            <h2>Laporan Otomatis &amp; WhatsApp Orang Tua</h2>
+            <div class="row-actions">
+              <select id="repSantri" class="btn"></select>
+              <button class="btn" type="button" onclick="window.print()">Cetak Rapor</button>
+            </div>
+          </div>
+          <div id="reportPaper"></div>
+          <div class="row-actions no-print" style="margin-top:16px;">
+            <a id="repWaLink" href="#" target="_blank" rel="noreferrer" class="btn btn-primary">Kirim Laporan via WhatsApp Web</a>
+            <button id="repAutoWaBtn" class="btn" type="button">Kirim via Gateway Fonnte</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    var currentUser = null;
+    var currentRole = 'admin';
+    var appData = { santri: [], absensi: [], nilai: [], keuangan: [], logWA: [], ustadzList: [] };
+    var pendingDeleteUstadzId = '';
+    var selfieDataUrl = '';
+    var camStream = null;
+    var activeTab = 'dashboard';
+    var islamicStep = 0;
+
+    // Calendar & Prayer State
+    var HIJRI_MONTHS = ['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadhan','Syawal',"Dzulqa'dah",'Dzulhijjah'];
+    var GREG_MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    var DAYS_FULL = ['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+    var PASARAN = ['Legi','Pahing','Pon','Wage','Kliwon'];
+    var nowInit = new Date();
+    var todayStr = nowInit.getFullYear() + '-' + String(nowInit.getMonth() + 1).padStart(2, '0') + '-' + String(nowInit.getDate()).padStart(2, '0');
+    var calYear = nowInit.getFullYear();
+    var calMonth = nowInit.getMonth() + 1;
+    var hijriOffset = 0;
+    var calDays = [];
+    var calSelectedDate = todayStr;
+    var prayerData = null;
+
+    var DAILY_AYAT = [
+      { surah: 'QS. Al-Qamar: 17', arabic: 'وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ', tr: 'Sungguh, Kami telah memudahkan Al-Quran untuk peringatan, maka adakah orang yang mau mengambil pelajaran?', theme: 'Tahfidz' },
+      { surah: 'QS. Asy-Syarh: 5-6', arabic: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا', tr: 'Sesungguhnya beserta kesulitan ada kemudahan. Sesungguhnya beserta kesulitan itu ada kemudahan.', theme: 'Sabar & Optimis' },
+      { surah: 'QS. Al-Mujadilah: 11', arabic: 'يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ', tr: 'Allah akan mengangkat orang-orang yang beriman dan berilmu di antaramu beberapa derajat.', theme: 'Keutamaan Ilmu' },
+      { surah: 'QS. Thaha: 114', arabic: 'وَقُل رَّبِّ زِدْنِي عِلْمًا', tr: 'Dan katakanlah: Ya Tuhanku, tambahkanlah ilmu kepadaku.', theme: 'Doa Ilmu' },
+      { surah: 'QS. Ar-Rad: 28', arabic: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', tr: 'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.', theme: 'Ketenangan Hati' },
+      { surah: 'QS. Al-Isra: 23', arabic: 'وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا', tr: 'Dan Tuhanmu memerintahkan agar kamu berbuat baik kepada kedua orang tua.', theme: 'Birrul Walidain' }
+    ];
+    var DAILY_HADITS = [
+      { src: 'HR. Bukhari', arabic: 'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ', tr: 'Sebaik-baik kalian adalah orang yang mempelajari Al-Quran dan mengajarkannya.', theme: 'Al-Quran' },
+      { src: 'HR. Muslim', arabic: 'مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ', tr: 'Barangsiapa menempuh jalan mencari ilmu, Allah mudahkan baginya jalan menuju surga.', theme: 'Menuntut Ilmu' },
+      { src: 'HR. Bukhari & Muslim', arabic: 'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ', tr: 'Sesungguhnya setiap amalan itu tergantung pada niatnya.', theme: 'Keikhlasan' },
+      { src: 'HR. Tirmidzi', arabic: 'أَكْمَلُ الْمُؤْمِنِينَ إِيمَانًا أَحْسَنُهُمْ خُلُقًا', tr: 'Mukmin yang paling sempurna imannya adalah yang paling baik akhlaknya.', theme: 'Akhlak Mulia' },
+      { src: 'HR. Tirmidzi', arabic: 'رِضَا الرَّبِّ فِي رِضَا الْوَالِدِ', tr: 'Ridha Allah terletak pada ridha orang tua.', theme: 'Bakti Orang Tua' }
+    ];
+    var DAILY_NASEHAT = [
+      { ulama: "KH. M. Hasyim Asy'ari", title: 'Pendiri Nahdlatul Ulama', q: 'Ilmu bukan hanya apa yang dihafal, melainkan cahaya yang membimbing lisan dan perbuatan menuju tawadhu serta adab.' },
+      { ulama: "Imam Asy-Syafi'i", title: "Ulama Besar Madzhab Syafi'i", q: 'Barangsiapa tidak tahan pahitnya belajar walau sebentar, ia akan menelan hinanya kebodohan sepanjang hidupnya.' },
+      { ulama: 'KH. Maimoen Zubair', title: 'Ulama Kharismatik Nusantara', q: 'Kalau mencari ilmu, jangan lupa mencari barokah. Ilmu tanpa adab tidak akan mendatangkan manfaat yang langgeng.' },
+      { ulama: 'Imam Al-Ghazali', title: "Hujjatul Islam · Ihya' Ulumuddin", q: 'Hati yang bersih akan mudah menerima ilmu sebagaimana tanah subur yang cepat menumbuhkan kebaikan.' },
+      { ulama: 'Syaikh Nawawi Al-Bantani', title: 'Sayyidul Hijaz · Ulama Nusantara', q: 'Istiqamah dalam ibadah kecil lebih mulia daripada semangat besar yang hanya sesaat lalu terhenti.' }
+    ];
+    var DOA_LIST = [
+      { cat: 'Belajar & Tahfidz', title: 'Doa Sebelum Belajar', arabic: 'رَبِّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا', latin: "Rabbi zidni 'ilma, warzuqni fahma.", mean: 'Ya Allah, tambahkanlah aku ilmu dan karuniakanlah kefahaman.' },
+      { cat: 'Belajar & Tahfidz', title: 'Doa Kemudahan Menghafal Al-Quran', arabic: 'اللَّهُمَّ ارْحَمْنِي بِالْقُرْآنِ وَاجْعَلْهُ لِي إِمَامًا وَنُورًا وَهُدًى وَرَحْمَةً', latin: "Allahummarhamni bil-Qur'an, waj'alhu li imaman wa nuran wa hudan wa rahmah.", mean: 'Ya Allah, rahmatilah aku dengan Al-Quran, jadikanlah ia pemimpin, cahaya, petunjuk, dan rahmat.' },
+      { cat: 'Harian', title: 'Doa untuk Kedua Orang Tua', arabic: 'رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', latin: 'Rabbighfirli wa liwalidayya warhamhuma kama rabbayani shaghira.', mean: 'Ya Tuhanku, ampunilah aku dan kedua orang tuaku, sayangilah mereka sebagaimana mereka menyayangiku di waktu kecil.' },
+      { cat: 'Dzikir & Shalawat', title: 'Shalawat Tibbil Qulub', arabic: 'اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ طِبِّ الْقُلُوبِ وَدَوَائِهَا، وَعَافِيَةِ الْأَبْدَانِ وَشِفَائِهَا', latin: "Allahumma shalli 'ala sayyidina Muhammadin thibbil qulubi wa dawaiha, wa 'afiyatil abdani wa syifaiha.", mean: 'Ya Allah, limpahkan rahmat kepada Nabi Muhammad, penyembuh hati dan kesehatan badan.' },
+      { cat: 'Dzikir & Shalawat', title: 'Shalawat Nariyah', arabic: 'اللَّهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلَى سَيِّدِنَا مُحَمَّدٍ', latin: "Allahumma shalli shalatan kamilatan wa sallim salaman tamman 'ala sayyidina Muhammad.", mean: 'Ya Allah, limpahkan shalawat yang sempurna dan salam sejahtera kepada Nabi Muhammad SAW.' },
+      { cat: 'Dzikir & Shalawat', title: 'Urutan Tahlil Ringkas', arabic: 'لَا إِلَهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ', latin: '1) Hadiah Fatihah · 2) Al-Ikhlas 3x, Al-Falaq, An-Nas · 3) Ayat Kursi · 4) Istighfar & Tahlil 33x/100x · 5) Shalawat · 6) Doa.', mean: 'Panduan ringkas dzikir tahlil untuk malam Jumat dan kegiatan santri di asrama.' }
+    ];
+    var TASBIH_LIST = [
+      { label: 'Subhanallah', arabic: 'سُبْحَانَ اللَّهِ', mean: 'Mahasuci Allah', target: 33 },
+      { label: 'Alhamdulillah', arabic: 'الْحَمْدُ لِلَّهِ', mean: 'Segala puji bagi Allah', target: 33 },
+      { label: 'Allahu Akbar', arabic: 'اللَّهُ أَكْبَرُ', mean: 'Allah Mahabesar', target: 33 },
+      { label: 'Astaghfirullah', arabic: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ', mean: 'Aku memohon ampun kepada Allah', target: 100 },
+      { label: 'Laa ilaaha illallah', arabic: 'لَا إِلَهَ إِلَّا اللَّهُ', mean: 'Tiada Tuhan selain Allah', target: 100 },
+      { label: 'Shalawat Nabi', arabic: 'اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ', mean: 'Limpahkan shalawat atas Nabi SAW', target: 100 }
+    ];
+    var tasbihIdx = 0;
+    var tasbihCount = 0;
+    var tasbihTarget = 33;
+    var tasbihRounds = 0;
+
+    function el(id) { return document.getElementById(id); }
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function rp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+    function waUrl(phone, text) {
+      var d = String(phone || '').replace(/[^0-9]/g, '');
+      if (d.indexOf('0') === 0) d = '62' + d.slice(1);
+      else if (d.indexOf('62') !== 0 && d) d = '62' + d;
+      return 'https://wa.me/' + d + '?text=' + encodeURIComponent(text || '');
+    }
+    function showAlert(id, msg, ok) {
+      var box = el(id);
+      box.textContent = msg;
+      box.className = 'alert ' + (ok ? 'alert-ok' : 'alert-err');
+      box.classList.remove('hidden');
+    }
+    function hideAlert(id) { el(id).classList.add('hidden'); }
+    function getPasaranLocal(d) {
+      var utcDay = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+      return PASARAN[((utcDay + 3) % 5 + 5) % 5];
+    }
+    function getHijriLocal(d, off) {
+      var adj = new Date(d.getTime() + Number(off || 0) * 86400000);
+      try {
+        var parts = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(adj);
+        var dy = Number((parts.find(function (p) { return p.type === 'day'; }) || {}).value || 1);
+        var mo = Number((parts.find(function (p) { return p.type === 'month'; }) || {}).value || 1);
+        var yr = Number((parts.find(function (p) { return p.type === 'year'; }) || {}).value || 1448);
+        return { day: dy, month: mo, monthName: HIJRI_MONTHS[Math.max(0, Math.min(11, mo - 1))], year: yr };
+      } catch (e) {
+        return { day: 1, month: 1, monthName: 'Muharram', year: 1448 };
+      }
+    }
+    function getHoliday(hm, hd, gm, gd) {
+      if (hm === 1 && hd === 1) return 'Tahun Baru Islam';
+      if (hm === 1 && hd === 10) return 'Hari Asyura';
+      if (hm === 3 && hd === 12) return 'Maulid Nabi SAW';
+      if (hm === 7 && hd === 16) return 'Harlah NU (Hijriah)';
+      if (hm === 7 && hd === 27) return "Isra' Mi'raj";
+      if (hm === 8 && hd === 15) return "Nisfu Sya'ban";
+      if (hm === 9 && hd === 1) return 'Awal Ramadhan';
+      if (hm === 9 && hd === 17) return "Nuzulul Qur'an";
+      if (hm === 10 && hd === 1) return 'Idul Fitri';
+      if (hm === 12 && hd === 10) return 'Idul Adha';
+      if (gm === 1 && gd === 31) return 'Harlah NU (Masehi)';
+      if (gm === 10 && gd === 22) return 'Hari Santri Nasional';
+      return '';
+    }
+    function getDayIdx() {
+      var n = new Date();
+      var start = new Date(n.getFullYear(), 0, 0);
+      return Math.floor((n.getTime() - start.getTime()) / 86400000);
+    }
+
+    function renderMarquee() {
+      var h = getHijriLocal(new Date(), 0);
+      var p = getPasaranLocal(new Date());
+      var i = getDayIdx();
+      var ayat = DAILY_AYAT[i % DAILY_AYAT.length];
+      var had = DAILY_HADITS[i % DAILY_HADITS.length];
+      var nas = DAILY_NASEHAT[i % DAILY_NASEHAT.length];
+      el('authHijriDate').textContent = h.day + ' ' + h.monthName + ' ' + h.year + ' H';
+      el('authPasaran').textContent = DAYS_FULL[new Date().getDay()] + ' ' + p;
+      var items = [
+        { cls: 'c-em', txt: "Assalamu'alaikum Warahmatullahi Wabarakatuh · Pondok Pesantren Tahfidh Anak Nur Yanbu&#39;ul Furqon Tersobo" },
+        { cls: 'c-am', txt: 'Kalender Hijriah: ' + h.day + ' ' + h.monthName + ' ' + h.year + ' H · ' + p },
+        { cls: 'c-cy', txt: 'Ayat (' + ayat.surah + '): "' + ayat.tr + '"' },
+        { cls: 'c-ro', txt: 'Hadits (' + had.src + '): "' + had.tr + '"' },
+        { cls: 'c-li', txt: 'Nasehat (' + nas.ulama + '): "' + nas.q + '"' },
+        { cls: 'c-sk', txt: 'Absensi Selfie · Rekap Nilai · Keuangan SPP · Kalender NU Online · Doa & Tasbih' }
+      ];
+      var doubled = items.concat(items);
+      el('loginMarquee').innerHTML = doubled.map(function (it) {
+        return '<span class="' + it.cls + '">' + esc(it.txt) + '</span><span style="opacity:0.35;color:#fff;">✦</span>';
+      }).join('');
+    }
+
+    function renderDailyIslamic() {
+      var i = getDayIdx() + islamicStep;
+      var ayat = DAILY_AYAT[((i % DAILY_AYAT.length) + DAILY_AYAT.length) % DAILY_AYAT.length];
+      var had = DAILY_HADITS[((i % DAILY_HADITS.length) + DAILY_HADITS.length) % DAILY_HADITS.length];
+      var nas = DAILY_NASEHAT[((i % DAILY_NASEHAT.length) + DAILY_NASEHAT.length) % DAILY_NASEHAT.length];
+      var waA = 'https://wa.me/?text=' + encodeURIComponent('*Ayat Hari Ini*\n' + ayat.arabic + '\n"' + ayat.tr + '" (' + ayat.surah + ')');
+      var waH = 'https://wa.me/?text=' + encodeURIComponent('*Hadits Hari Ini*\n' + had.arabic + '\n"' + had.tr + '" (' + had.src + ')');
+      var waN = 'https://wa.me/?text=' + encodeURIComponent('*Nasehat Ulama*\n"' + nas.q + '" — ' + nas.ulama);
+
+      el('dailyIslamicGrid').innerHTML =
+        '<article class="isl-card isl-ayat"><div><div class="isl-head" style="color:#047857;"><span>Ayat Hari Ini</span><span>' + esc(ayat.surah) + '</span></div>' +
+        '<div class="arabic" style="font-size:22px;color:#0B3B2E;margin:10px 0;">' + esc(ayat.arabic) + '</div>' +
+        '<div style="font-size:13px;color:#2F4B41;">"' + esc(ayat.tr) + '"</div></div>' +
+        '<div class="isl-foot"><span class="muted">' + esc(ayat.theme) + '</span><a href="' + esc(waA) + '" target="_blank" rel="noreferrer" style="color:#047857;font-weight:600;text-decoration:none;">Bagikan WA</a></div></article>' +
+
+        '<article class="isl-card isl-hadits"><div><div class="isl-head" style="color:#0E7490;"><span>Hadits Hari Ini</span><span>' + esc(had.src) + '</span></div>' +
+        '<div class="arabic" style="font-size:21px;color:#0B3749;margin:10px 0;">' + esc(had.arabic) + '</div>' +
+        '<div style="font-size:13px;color:#2C4B58;">"' + esc(had.tr) + '"</div></div>' +
+        '<div class="isl-foot"><span class="muted">' + esc(had.theme) + '</span><a href="' + esc(waH) + '" target="_blank" rel="noreferrer" style="color:#0E7490;font-weight:600;text-decoration:none;">Bagikan WA</a></div></article>' +
+
+        '<article class="isl-card isl-ulama"><div><div class="isl-head" style="color:#B45309;"><span>Nasehat Ulama Hari Ini</span><span>Pesantren</span></div>' +
+        '<div style="font-size:14px;font-weight:600;color:#3D2C13;margin:10px 0;line-height:1.55;">"' + esc(nas.q) + '"</div>' +
+        '<div style="font-size:12px;color:#735426;"><b>' + esc(nas.ulama) + '</b><br/>' + esc(nas.title) + '</div></div>' +
+        '<div class="isl-foot"><span class="muted">Khazanah Ulama</span><a href="' + esc(waN) + '" target="_blank" rel="noreferrer" style="color:#B45309;font-weight:600;text-decoration:none;">Bagikan WA</a></div></article>';
+    }
+
+    function renderIslamicStaticPanels() {
+      el('islPanel-doa').innerHTML = '<div class="grid-2">' + DOA_LIST.map(function (d) {
+        var wa = 'https://wa.me/?text=' + encodeURIComponent('*' + d.title + '*\n' + d.arabic + '\n' + d.latin + '\nArtinya: ' + d.mean);
+        return '<div class="card" style="margin:0;"><div style="font-size:11px;color:#0F766E;font-weight:700;">' + esc(d.cat) + '</div>' +
+          '<h3 style="font-size:16px;margin:4px 0 8px;">' + esc(d.title) + '</h3>' +
+          '<div class="arabic" style="font-size:22px;color:#0B3B2E;margin-bottom:8px;">' + esc(d.arabic) + '</div>' +
+          '<div style="font-size:12px;color:#0E7490;font-style:italic;margin-bottom:6px;">' + esc(d.latin) + '</div>' +
+          '<div style="font-size:13px;color:var(--ink-2);margin-bottom:10px;">' + esc(d.mean) + '</div>' +
+          '<a href="' + esc(wa) + '" target="_blank" rel="noreferrer" style="color:var(--brand);font-size:12px;font-weight:600;text-decoration:none;">Bagikan WA</a></div>';
+      }).join('') + '</div>';
+
+      el('islPanel-khazanah').innerHTML =
+        '<div class="card"><h2 style="font-size:16px;color:#047857;margin-bottom:10px;">Kumpulan Ayat Pilihan</h2><div class="grid-2">' +
+        DAILY_AYAT.map(function (a) {
+          return '<div style="padding:12px;border:1px solid #CBE4DB;border-radius:12px;background:#F4FBF8;"><div class="isl-head" style="color:#047857;"><span>' + esc(a.surah) + '</span><span>' + esc(a.theme) + '</span></div>' +
+            '<div class="arabic" style="font-size:20px;margin:8px 0;">' + esc(a.arabic) + '</div><div style="font-size:13px;">"' + esc(a.tr) + '"</div></div>';
+        }).join('') + '</div></div>' +
+        '<div class="card"><h2 style="font-size:16px;color:#0E7490;margin-bottom:10px;">Kumpulan Hadits Pilihan</h2><div class="grid-2">' +
+        DAILY_HADITS.map(function (h) {
+          return '<div style="padding:12px;border:1px solid #C9E1EA;border-radius:12px;background:#F4FAFD;"><div class="isl-head" style="color:#0E7490;"><span>' + esc(h.src) + '</span><span>' + esc(h.theme) + '</span></div>' +
+            '<div class="arabic" style="font-size:19px;margin:8px 0;">' + esc(h.arabic) + '</div><div style="font-size:13px;">"' + esc(h.tr) + '"</div></div>';
+        }).join('') + '</div></div>' +
+        '<div class="card"><h2 style="font-size:16px;color:#B45309;margin-bottom:10px;">Nasehat Ulama &amp; Kiai</h2><div class="grid-2">' +
+        DAILY_NASEHAT.map(function (n) {
+          return '<div style="padding:12px;border:1px solid #ECDDBB;border-radius:12px;background:#FFFBF2;"><div style="font-size:14px;font-weight:600;color:#3D2C13;">"' + esc(n.q) + '"</div>' +
+            '<div class="muted" style="margin-top:6px;"><b>' + esc(n.ulama) + '</b> · ' + esc(n.title) + '</div></div>';
+        }).join('') + '</div></div>';
+
+      renderTasbih();
+    }
+
+    function switchIslamicSub(sub) {
+      ['doa', 'tasbih', 'sholat', 'khazanah'].forEach(function (k) {
+        el('islSub-' + k).classList.toggle('active', k === sub);
+        el('islPanel-' + k).classList.toggle('hidden', k !== sub);
+      });
+    }
+
+    function renderTasbih() {
+      var p = TASBIH_LIST[tasbihIdx];
+      el('tasbihArabic').textContent = p.arabic;
+      el('tasbihLabel').textContent = p.label;
+      el('tasbihMeaning').textContent = p.mean;
+      el('tasbihCount').textContent = tasbihCount;
+      el('tasbihTargetTxt').textContent = tasbihTarget > 0 ? ('Ketuk · Target ' + tasbihTarget) : 'Ketuk untuk menghitung';
+      el('tasbihRoundTxt').textContent = 'Putaran selesai: ' + tasbihRounds;
+      el('tasbihPresetList').innerHTML = TASBIH_LIST.map(function (it, idx) {
+        return '<button type="button" onclick="pickTasbih(' + idx + ')" style="width:100%;text-align:left;padding:10px 12px;margin-bottom:8px;border-radius:10px;border:1px solid ' + (idx === tasbihIdx ? '#047857' : '#D6E4DE') + ';background:' + (idx === tasbihIdx ? '#E6F4EF' : '#fff') + ';cursor:pointer;">' +
+          '<div style="display:flex;justify-content:space-between;font-weight:600;font-size:13px;"><span>' + esc(it.label) + '</span><span style="color:#0F766E;">' + it.target + 'x</span></div>' +
+          '<div class="muted">' + esc(it.mean) + '</div></button>';
+      }).join('');
+    }
+    function pickTasbih(idx) { tasbihIdx = idx; tasbihTarget = TASBIH_LIST[idx].target; renderTasbih(); }
+    function setTasbihTarget(t) { tasbihTarget = t; renderTasbih(); }
+    el('tasbihTapBtn').onclick = function () {
+      tasbihCount++;
+      if (tasbihTarget > 0 && tasbihCount % tasbihTarget === 0) tasbihRounds++;
+      renderTasbih();
+    };
+    el('tasbihResetBtn').onclick = function () { tasbihCount = 0; tasbihRounds = 0; renderTasbih(); };
+
+    function renderPrayerBox(targetId) {
+      var box = el(targetId);
+      if (!box) return;
+      if (!prayerData || !prayerData.timings) {
+        box.innerHTML = '<div class="muted">Memuat jadwal sholat...</div>';
+        return;
+      }
+      var t = prayerData.timings;
+      var rows = [
+        ['Imsak', t.imsak], ['Subuh', t.subuh], ['Terbit', t.terbit],
+        ['Dzuhur', t.dzuhur], ['Ashar', t.ashar], ['Maghrib', t.maghrib], ['Isya', t.isya]
+      ];
+      box.innerHTML = rows.map(function (r) {
+        return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--muted);font-size:14px;"><span>' + r[0] + '</span><b class="tabular">' + esc(r[1]) + '</b></div>';
+      }).join('') + '<div class="muted" style="margin-top:8px;">' + esc(prayerData.source || '') + '</div>';
+    }
+
+    function loadPrayerTimes() {
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (res && res.ok) {
+            prayerData = res;
+            var h = res.hijri;
+            el('dashHijriLabel').textContent = DAYS_FULL[new Date().getDay()] + ' ' + res.pasaran + ' · ' + h.day + ' ' + h.monthName + ' ' + h.year + ' H';
+            renderPrayerBox('calPrayerList');
+            renderPrayerBox('hubPrayerList');
+          }
+        })
+        .gsGetPrayerTimes(calSelectedDate, hijriOffset);
+    }
+
+    function setHijriOffset(off) {
+      hijriOffset = off;
+      el('calOffMinus').className = 'btn' + (off === -1 ? ' btn-primary' : '');
+      el('calOffZero').className = 'btn' + (off === 0 ? ' btn-primary' : '');
+      el('calOffPlus').className = 'btn' + (off === 1 ? ' btn-primary' : '');
+      loadCalendar();
+      loadPrayerTimes();
+    }
+
+    function loadCalendar() {
+      el('calTitle').textContent = GREG_MONTHS[calMonth - 1] + ' ' + calYear;
+      el('calNavLabel').textContent = GREG_MONTHS[calMonth - 1] + ' ' + calYear;
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (res && res.ok && Array.isArray(res.days)) {
+            calDays = res.days;
+            el('calSource').textContent = 'Sumber: ' + (res.source || 'LF PBNU / Aladhan');
+            renderCalendar();
+          }
+        })
+        .withFailureHandler(function () {
+          var cnt = new Date(calYear, calMonth, 0).getDate();
+          calDays = [];
+          for (var i = 1; i <= cnt; i++) {
+            var d = new Date(calYear, calMonth - 1, i);
+            var h = getHijriLocal(d, hijriOffset);
+            calDays.push({
+              gregorianDate: calYear + '-' + String(calMonth).padStart(2, '0') + '-' + String(i).padStart(2, '0'),
+              gregorianDay: i, weekdayIndex: d.getDay(), pasaran: getPasaranLocal(d),
+              hijriDay: h.day, hijriMonth: h.month, hijriMonthName: h.monthName, hijriYear: h.year
+            });
+          }
+          renderCalendar();
+        })
+        .gsGetIslamicCalendar(calYear, calMonth, hijriOffset);
+    }
+
+    function renderCalendar() {
+      if (!calDays.length) return;
+      var first = calDays[0];
+      var last = calDays[calDays.length - 1];
+      var span = first.hijriMonth === last.hijriMonth
+        ? (first.hijriMonthName + ' ' + first.hijriYear + ' H')
+        : (first.hijriMonthName + ' – ' + last.hijriMonthName + ' ' + last.hijriYear + ' H');
+      el('calHijriSpan').textContent = span + ' · Penanda Ayyamul Bidh, Puasa Sunnah & Hari Besar NU';
+      var html = '';
+      for (var e = 0; e < first.weekdayIndex; e++) html += '<div></div>';
+      var holidays = [];
+      calDays.forEach(function (d) {
+        var hol = getHoliday(d.hijriMonth, d.hijriDay, calMonth, d.gregorianDay);
+        if (hol) holidays.push({ d: d, label: hol });
+        var cls = 'cal-cell';
+        if (d.gregorianDate === calSelectedDate) cls += ' selected';
+        else if (d.gregorianDate === todayStr) cls += ' today';
+        else if (hol) cls += ' holiday';
+        var tag = hol ? hol : ((d.hijriDay >= 13 && d.hijriDay <= 15) ? 'Ayyamul Bidh' : '');
+        html += '<button type="button" class="' + cls + '" onclick="selectCalDate(\'' + d.gregorianDate + '\')">' +
+          '<div class="cal-top"><span class="cal-g tabular" style="' + (d.gregorianDate !== calSelectedDate && d.weekdayIndex === 0 ? 'color:#B91C1C;' : (d.gregorianDate !== calSelectedDate && d.weekdayIndex === 5 ? 'color:#047857;' : '')) + '">' + d.gregorianDay + '</span><span class="cal-hijri tabular">' + d.hijriDay + '</span></div>' +
+          '<div class="cal-pas">' + esc(tag || d.pasaran) + '</div></button>';
+      });
+      el('calDaysGrid').innerHTML = html;
+
+      var sel = calDays.find(function (x) { return x.gregorianDate === calSelectedDate; }) || calDays[0];
+      var selHol = getHoliday(sel.hijriMonth, sel.hijriDay, calMonth, sel.gregorianDay);
+      el('calSelectedCard').innerHTML =
+        '<div style="font-size:12px;color:#D1FAE5;">Detail Tanggal Dipilih</div>' +
+        '<div class="display" style="font-size:21px;font-weight:700;margin-top:4px;">' + DAYS_FULL[sel.weekdayIndex] + ' ' + esc(sel.pasaran) + ', ' + sel.gregorianDay + ' ' + GREG_MONTHS[calMonth - 1] + '</div>' +
+        '<div style="font-size:14px;color:#FDE68A;font-weight:600;margin-top:2px;">' + sel.hijriDay + ' ' + esc(sel.hijriMonthName) + ' ' + sel.hijriYear + ' H</div>' +
+        (selHol ? '<div style="margin-top:8px;font-size:13px;color:#FEF3C7;">★ ' + esc(selHol) + '</div>' : '');
+
+      el('calHolidayList').innerHTML = holidays.length
+        ? holidays.map(function (it) {
+            return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--muted);font-size:13px;"><span><b>' + esc(it.label) + '</b><div class="muted">' + it.d.hijriDay + ' ' + esc(it.d.hijriMonthName) + '</div></span><span style="color:#B45309;font-weight:700;">' + it.d.gregorianDay + '</span></div>';
+          }).join('')
+        : 'Tidak ada hari besar khusus di bulan ini. Tetap jaga puasa sunnah Senin–Kamis &amp; Ayyamul Bidh.';
+    }
+    function selectCalDate(ds) { calSelectedDate = ds; renderCalendar(); loadPrayerTimes(); }
+    el('calPrevBtn').onclick = function () { if (calMonth === 1) { calYear--; calMonth = 12; } else calMonth--; loadCalendar(); };
+    el('calNextBtn').onclick = function () { if (calMonth === 12) { calYear++; calMonth = 1; } else calMonth++; loadCalendar(); };
+    el('calTodayBtn').onclick = function () { calYear = nowInit.getFullYear(); calMonth = nowInit.getMonth() + 1; calSelectedDate = todayStr; loadCalendar(); loadPrayerTimes(); };
+    el('cycleIslamicBtn').onclick = function () { islamicStep++; renderDailyIslamic(); };
+
+    // Initial check
+    (function init() {
+      el('fMonth').value = nowInit.getFullYear() + '-' + String(nowInit.getMonth() + 1).padStart(2, '0');
+      renderMarquee();
+      renderDailyIslamic();
+      renderIslamicStaticPanels();
+      google.script.run
+        .withSuccessHandler(function (res) {
+          el('authLoading').classList.add('hidden');
+          if (res.needsSetup) el('bootstrapForm').classList.remove('hidden');
+          else el('loginBox').classList.remove('hidden');
+        })
+        .withFailureHandler(function (err) {
+          el('authLoading').classList.add('hidden');
+          showAlert('authAlert', 'Gagal memuat: ' + err.message, false);
+        })
+        .gsGetAuthStatus();
+    })();
+
+    function setLoginRole(role) {
+      currentRole = role;
+      el('roleAdminBtn').classList.toggle('active', role === 'admin');
+      el('roleUstadzBtn').classList.toggle('active', role === 'ustadz');
+      el('roleSantriBtn').classList.toggle('active', role === 'santri');
+      if (role === 'admin') {
+        el('loginUserLabel').textContent = 'Username Admin Induk';
+        el('loginUser').placeholder = 'Masukkan username admin';
+      } else if (role === 'ustadz') {
+        el('loginUserLabel').textContent = 'NIP / Username Ustadz';
+        el('loginUser').placeholder = 'Masukkan NIP atau username ustadz';
+      } else {
+        el('loginUserLabel').textContent = 'Nomor Induk Santri (NIS)';
+        el('loginUser').placeholder = 'Contoh: 2025001';
+      }
+    }
+    el('roleAdminBtn').onclick = function () { setLoginRole('admin'); };
+    el('roleUstadzBtn').onclick = function () { setLoginRole('ustadz'); };
+    el('roleSantriBtn').onclick = function () { setLoginRole('santri'); };
+
+    el('bootstrapForm').onsubmit = function (e) {
+      e.preventDefault(); hideAlert('authAlert'); el('bsBtn').disabled = true;
+      google.script.run
+        .withSuccessHandler(function (res) {
+          el('bsBtn').disabled = false;
+          if (!res.ok) return showAlert('authAlert', res.error, false);
+          enterApp(res.user);
+        })
+        .withFailureHandler(function (err) { el('bsBtn').disabled = false; showAlert('authAlert', err.message, false); })
+        .gsBootstrapAdmin(el('bsName').value.trim(), el('bsUser').value.trim(), el('bsPass').value);
+    };
+
+    el('loginForm').onsubmit = function (e) {
+      e.preventDefault(); hideAlert('authAlert'); el('loginBtn').disabled = true;
+      google.script.run
+        .withSuccessHandler(function (res) {
+          el('loginBtn').disabled = false;
+          if (!res.ok) return showAlert('authAlert', res.error, false);
+          enterApp(res.user);
+        })
+        .withFailureHandler(function (err) { el('loginBtn').disabled = false; showAlert('authAlert', err.message, false); })
+        .gsLogin(currentRole, el('loginUser').value.trim(), el('loginPass').value);
+    };
+
+    el('logoutBtn').onclick = function () {
+      stopCam(); currentUser = null;
+      el('appScreen').classList.add('hidden'); el('authScreen').classList.remove('hidden'); el('loginPass').value = '';
+    };
+    el('refreshBtn').onclick = loadData;
+
+    function enterApp(user) {
+      currentUser = user; pendingDeleteUstadzId = '';
+      el('authScreen').classList.add('hidden'); el('appScreen').classList.remove('hidden');
+      var roleText = user.role === 'admin' ? 'Admin Induk' : (user.role === 'ustadz' ? 'Ustadz Pembina' : 'Santri ' + user.username);
+      el('topUserInfo').textContent = user.name + ' · ' + roleText;
+      el('dashWelcomeTitle').textContent = "Assalamu'alaikum, " + user.name;
+      el('dashWelcomeSub').textContent = user.role === 'admin' ? 'Kontrol penuh Admin Induk · Pondok Pesantren Tahfidh Anak Nur Yanbu&#39;ul Furqon Tersobo' : (user.role === 'ustadz' ? 'Panel Santri Binaan Ustadz · Pondok Pesantren Tahfidh Anak Nur Yanbu&#39;ul Furqon Tersobo' : 'Portal Santri · Pondok Pesantren Tahfidh Anak Nur Yanbu&#39;ul Furqon Tersobo');
+      var h = getHijriLocal(new Date(), hijriOffset);
+      el('dashHijriLabel').textContent = DAYS_FULL[new Date().getDay()] + ' ' + getPasaranLocal(new Date()) + ' · ' + h.day + ' ' + h.monthName + ' ' + h.year + ' H';
+
+      renderNav();
+      var isStaff = user.role === 'admin' || user.role === 'ustadz';
+      var isAdmin = user.role === 'admin';
+      el('gradeFormCard').classList.toggle('hidden', !isStaff);
+      el('finFormCard').classList.toggle('hidden', !isStaff);
+      el('attSantriWrap').classList.toggle('hidden', !isStaff);
+      el('repAutoWaBtn').classList.toggle('hidden', !isStaff);
+      el('sUstadzWrap').classList.toggle('hidden', !isAdmin);
+      switchTab('dashboard');
+      loadData();
+      loadPrayerTimes();
+      loadCalendar();
+    }
+
+    function renderNav() {
+      var tabs = [
+        { id: 'dashboard', label: 'Ringkasan' },
+        { id: 'absensi', label: 'Absensi Selfie' },
+        { id: 'kalender', label: 'Kalender Hijriah' },
+        { id: 'islami', label: 'Menu Islami' },
+        { id: 'ustadz', label: 'Kelola Ustadz', admin: true },
+        { id: 'santri', label: 'Data Santri', staff: true },
+        { id: 'nilai', label: 'Rekap Nilai' },
+        { id: 'keuangan', label: 'Keuangan SPP' },
+        { id: 'laporan', label: 'Laporan & WA' },
+      ];
+      var nav = el('navStrip'); nav.innerHTML = '';
+      tabs.forEach(function (t) {
+        if (t.admin && currentUser.role !== 'admin') return;
+        if (t.staff && currentUser.role !== 'admin' && currentUser.role !== 'ustadz') return;
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = t.label; b.dataset.tab = t.id;
+        if (t.id === activeTab) b.classList.add('active');
+        b.onclick = function () { switchTab(t.id); };
+        nav.appendChild(b);
+      });
+    }
+
+    function switchTab(id) {
+      if (id === 'ustadz' && (!currentUser || currentUser.role !== 'admin')) id = 'dashboard';
+      if (id === 'santri' && (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'ustadz'))) id = 'dashboard';
+      activeTab = id;
+      ['dashboard', 'absensi', 'kalender', 'islami', 'ustadz', 'santri', 'nilai', 'keuangan', 'laporan'].forEach(function (t) {
+        el('tab-' + t).classList.toggle('hidden', t !== id);
+      });
+      Array.prototype.forEach.call(el('navStrip').children, function (b) {
+        b.classList.toggle('active', b.dataset.tab === id);
+      });
+      if (id === 'laporan') renderReport();
+      if (id === 'kalender') { renderCalendar(); renderPrayerBox('calPrayerList'); }
+      if (id === 'islami') renderPrayerBox('hubPrayerList');
+    }
+
+    function loadData() {
+      hideAlert('appAlert');
+      google.script.run
+        .withSuccessHandler(function (res) {
+          if (!res) return showAlert('appAlert', 'Data kosong diterima dari Spreadsheet.', false);
+          if (!res.ok) return showAlert('appAlert', res.error || 'Gagal membaca Spreadsheet.', false);
+          appData = {
+            santri: Array.isArray(res.santri) ? res.santri : [],
+            absensi: Array.isArray(res.absensi) ? res.absensi : [],
+            nilai: Array.isArray(res.nilai) ? res.nilai : [],
+            keuangan: Array.isArray(res.keuangan) ? res.keuangan : [],
+            logWA: Array.isArray(res.logWA) ? res.logWA : [],
+            ustadzList: Array.isArray(res.ustadzList) ? res.ustadzList : [],
+          };
+          populateSelects(); renderDashboard(); renderAttendance(); renderUstadz(); renderSantri(); renderGrades(); renderFinance(); renderReport();
+        })
+        .withFailureHandler(function (err) { showAlert('appAlert', 'Gagal mengambil data: ' + err.message, false); })
+        .gsGetData(currentUser.sessionToken);
+    }
+
+    function populateSelects() {
+      ['attSantri', 'gSantri', 'fSantri', 'repSantri'].forEach(function (id) {
+        var sel = el(id); var prev = sel.value; sel.innerHTML = '';
+        appData.santri.forEach(function (s) {
+          var opt = document.createElement('option'); opt.value = s['ID']; opt.textContent = s['NIS'] + ' — ' + s['Nama Lengkap']; sel.appendChild(opt);
+        });
+        if (prev) sel.value = prev;
+      });
+      var uSel = el('sUstadz');
+      if (uSel) {
+        var prevU = uSel.value; uSel.innerHTML = '<option value="">-- Belum ditugaskan --</option>';
+        appData.ustadzList.forEach(function (u) {
+          var opt = document.createElement('option'); opt.value = u.id; opt.textContent = u.name + ' (' + u.username + ')'; uSel.appendChild(opt);
+        });
+        if (prevU) uSel.value = prevU;
+      }
+    }
+
+    function renderUstadz() {
+      var body = el('ustadzTableBody'); if (!body) return;
+      body.innerHTML = appData.ustadzList.map(function (u) {
+        var isConfirm = pendingDeleteUstadzId === u.id;
+        var delBtn = isConfirm
+          ? '<button type="button" class="btn" style="padding:5px 10px;font-size:12px;color:#fff;background:var(--danger);border-color:var(--danger);" onclick="deleteUstadzById(\'' + esc(u.id) + '\')">Konfirmasi Hapus</button> ' +
+            '<button type="button" class="btn" style="padding:5px 10px;font-size:12px;" onclick="cancelDeleteUstadz()">Batal</button>'
+          : '<button type="button" class="btn" style="padding:5px 10px;font-size:12px;color:var(--danger);" onclick="askDeleteUstadz(\'' + esc(u.id) + '\')">Hapus</button>';
+        return '<tr><td><b>' + esc(u.name) + '</b><div class="muted">' + esc(u.title || 'Ustadz Pembina') + '</div></td><td>' + esc(u.username) + '</td><td class="tabular">' + esc(u.phone || '-') + '</td><td class="num tabular"><b>' + esc(u.santriCount || 0) + '</b></td><td><div class="row-actions"><button type="button" class="btn" style="padding:5px 10px;font-size:12px;" onclick="addSantriForUstadz(\'' + esc(u.id) + '\')">Tambah Santri</button> ' + delBtn + '</div></td></tr>';
+      }).join('') || '<tr><td colspan="5" class="muted" style="text-align:center;padding:20px;">Belum ada akun Ustadz Pembina.</td></tr>';
+    }
+    function addSantriForUstadz(uid) { resetSantriForm(); if (el('sUstadz')) el('sUstadz').value = uid; switchTab('santri'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function askDeleteUstadz(uid) { pendingDeleteUstadzId = uid; renderUstadz(); }
+    function cancelDeleteUstadz() { pendingDeleteUstadzId = ''; renderUstadz(); }
+    function deleteUstadzById(uid) {
+      pendingDeleteUstadzId = '';
+      google.script.run.withSuccessHandler(function (res) {
+        if (!res || !res.ok) return showAlert('appAlert', (res && res.error) || 'Gagal menghapus.', false);
+        showAlert('appAlert', 'Akun ustadz dihapus. Data santri tetap aman.', true); loadData();
+      }).gsDeleteUstadz(currentUser.sessionToken, uid);
+    }
+
+    function renderDashboard() {
+      var totalS = appData.santri.length;
+      var hadir = appData.absensi.filter(function (a) { return a['Status'] === 'Hadir' || a['Status'] === 'Terlambat'; }).length;
+      var avg = appData.nilai.length ? Math.round(appData.nilai.reduce(function (a, g) { return a + Number(g['Nilai Akhir'] || 0); }, 0) / appData.nilai.length) : 0;
+      var totalBayar = appData.keuangan.reduce(function (a, k) { return a + Number(k['Total Bayar'] || 0); }, 0);
+      el('kpiGrid').innerHTML =
+        '<div class="kpi-card kpi-em"><div class="kpi-label">Santri Tercatat</div><div class="kpi-value tabular">' + totalS + '</div></div>' +
+        '<div class="kpi-card kpi-em"><div class="kpi-label">Total Kehadiran</div><div class="kpi-value tabular" style="color:var(--brand);">' + hadir + '</div></div>' +
+        '<div class="kpi-card kpi-te"><div class="kpi-label">Rata-rata Nilai</div><div class="kpi-value tabular" style="color:var(--brand-2);">' + avg + '</div></div>' +
+        '<div class="kpi-card kpi-am"><div class="kpi-label">Penerimaan SPP</div><div class="kpi-value tabular" style="font-size:21px;color:var(--warn);">' + rp(totalBayar) + '</div></div>';
+
+      el('dashAttBody').innerHTML = appData.absensi.slice(0, 6).map(function (a) {
+        return '<tr><td><b>' + esc(a['Nama Santri']) + '</b><div class="muted">' + esc(a['NIS']) + '</div></td><td class="tabular">' + esc(a['Tanggal']) + ' ' + esc(a['Jam']) + '</td><td>' + esc(a['Sesi']) + '</td><td><span class="' + (a['Status'] === 'Hadir' ? 'status-ok' : 'status-warn') + '">' + esc(a['Status']) + '</span></td><td>' + esc(a['Status WA']) + '</td></tr>';
+      }).join('') || '<tr><td colspan="5" class="muted" style="text-align:center;padding:20px;">Belum ada absensi.</td></tr>';
+    }
+
+    function renderAttendance() {
+      el('attTableBody').innerHTML = appData.absensi.map(function (a) {
+        var photo = a['Link Foto Selfie'] && String(a['Link Foto Selfie']).indexOf('http') === 0 ? '<a href="' + esc(a['Link Foto Selfie']) + '" target="_blank" rel="noreferrer">Lihat</a>' : '<span class="muted">-</span>';
+        return '<tr><td>' + photo + '</td><td><b>' + esc(a['Nama Santri']) + '</b><div class="muted">' + esc(a['Kelas']) + '</div></td><td class="tabular">' + esc(a['Tanggal']) + ' ' + esc(a['Jam']) + '</td><td>' + esc(a['Sesi']) + '</td><td>' + esc(a['Status']) + '</td><td>' + esc(a['Lokasi']) + '</td><td>' + esc(a['Status WA']) + '</td></tr>';
+      }).join('') || '<tr><td colspan="7" class="muted" style="text-align:center;padding:20px;">Belum ada catatan absensi.</td></tr>';
+    }
+
+    function renderSantri() {
+      el('santriTableBody').innerHTML = appData.santri.map(function (s, idx) {
+        var pengampu = s['Nama Ustadz'] ? esc(s['Nama Ustadz']) : '<span class="muted">Belum ditugaskan</span>';
+        return '<tr><td class="tabular">' + esc(s['NIS']) + '</td><td><b>' + esc(s['Nama Lengkap']) + '</b><div class="muted tabular">' + esc(s['Tanggal Lahir'] || '-') + ' · ' + esc(s['L/P'] || 'L') + '</div></td><td>' + esc(s['Kelas']) + '<div class="muted">' + esc(s['Kamar'] || '-') + '</div></td><td>' + pengampu + '</td><td>' + esc(s['Nama Wali']) + '<div class="tabular"><a href="' + esc(waUrl(s['No WA Wali'], "Assalamu'alaikum Bapak/Ibu " + s['Nama Wali'])) + '" target="_blank" rel="noreferrer" style="color:var(--brand);">' + esc(s['No WA Wali']) + '</a></div></td><td class="muted">' + esc(s['Alamat'] || '-') + '</td><td class="num tabular">' + esc(s['Hafalan (Juz)']) + ' Juz</td><td>' + esc(s['Status'] || 'Aktif') + '</td><td><button type="button" class="btn" style="padding:5px 10px;font-size:12px;" onclick="editSantriByIndex(' + idx + ')">Edit</button></td></tr>';
+      }).join('') || '<tr><td colspan="9" class="muted" style="text-align:center;padding:20px;">Belum ada data induk santri.</td></tr>';
+    }
+
+    function editSantriByIndex(idx) {
+      var s = appData.santri[idx]; if (!s) return;
+      el('sEditId').value = s['ID'] || ''; el('sNis').value = s['NIS'] || ''; el('sName').value = s['Nama Lengkap'] || '';
+      el('sGender').value = String(s['L/P'] || 'L').toUpperCase().indexOf('P') === 0 ? 'P' : 'L';
+      el('sBirthDate').value = s['Tanggal Lahir'] || ''; el('sKelas').value = s['Kelas'] || 'Kelas 1 SD';
+      el('sKamar').value = s['Kamar'] || ''; el('sParentName').value = s['Nama Wali'] || ''; el('sParentPhone').value = s['No WA Wali'] || '';
+      el('sAddress').value = s['Alamat'] || ''; el('sHafalan').value = s['Hafalan (Juz)'] || '0'; el('sStatus').value = s['Status'] || 'Aktif';
+      if (el('sUstadz')) el('sUstadz').value = s['Ustadz ID'] || '';
+      el('sPassWrap').classList.add('hidden'); el('sCancelEditBtn').classList.remove('hidden');
+      el('santriFormTitle').textContent = 'Edit Data Induk: ' + (s['Nama Lengkap'] || '');
+      el('sSubmitBtn').textContent = 'Simpan Perubahan'; window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function resetSantriForm() {
+      el('santriForm').reset(); el('sEditId').value = ''; if (el('sUstadz')) el('sUstadz').value = '';
+      el('sPassWrap').classList.remove('hidden'); el('sCancelEditBtn').classList.add('hidden');
+      el('santriFormTitle').textContent = 'Input Data Induk Santri'; el('sSubmitBtn').textContent = 'Simpan Data Induk ke Sheets';
+    }
+    el('sCancelEditBtn').onclick = resetSantriForm;
+
+    function renderGrades() {
+      el('gradeTableBody').innerHTML = appData.nilai.map(function (g) {
+        return '<tr><td><b>' + esc(g['Nama Santri']) + '</b></td><td>' + esc(g['Mata Pelajaran']) + '</td><td>' + esc(g['Kategori']) + '</td><td class="num tabular">' + esc(g['Tugas']) + '</td><td class="num tabular">' + esc(g['UTS']) + '</td><td class="num tabular">' + esc(g['UAS']) + '</td><td class="num tabular"><b>' + esc(g['Nilai Akhir']) + '</b></td><td class="num status-ok">' + esc(g['Predikat']) + '</td></tr>';
+      }).join('') || '<tr><td colspan="8" class="muted" style="text-align:center;padding:20px;">Belum ada nilai.</td></tr>';
+    }
+
+    function renderFinance() {
+      el('finTableBody').innerHTML = appData.keuangan.map(function (k) {
+        var s = appData.santri.find(function (x) { return x['ID'] === k['Santri ID']; });
+        var msg = "Assalamu'alaikum Bapak/Ibu " + (s ? s['Nama Wali'] : '') + '. Info keuangan ' + k['Bulan'] + ' a.n. ' + k['Nama Santri'] + ': Total ' + rp(k['Total Tagihan']) + ', Dibayar ' + rp(k['Total Bayar']) + ' (' + k['Status'] + ').';
+        var cls = k['Status'] === 'Lunas' ? 'status-ok' : (k['Status'] === 'Sebagian' ? 'status-warn' : 'status-err');
+        return '<tr><td><b>' + esc(k['Nama Santri']) + '</b></td><td class="tabular">' + esc(k['Bulan']) + '</td><td class="num tabular">' + rp(k['Total Tagihan']) + '</td><td class="num tabular">' + rp(k['Total Bayar']) + '</td><td class="' + cls + '">' + esc(k['Status']) + '</td><td><a href="' + esc(waUrl(s ? s['No WA Wali'] : '', msg)) + '" target="_blank" rel="noreferrer" style="color:var(--brand);font-weight:600;">WA</a></td></tr>';
+      }).join('') || '<tr><td colspan="6" class="muted" style="text-align:center;padding:20px;">Belum ada data keuangan.</td></tr>';
+    }
+
+    el('repSantri').onchange = renderReport;
+    function renderReport() {
+      var sid = el('repSantri').value || (appData.santri[0] && appData.santri[0]['ID']);
+      var s = appData.santri.find(function (x) { return x['ID'] === sid; });
+      if (!s) { el('reportPaper').innerHTML = '<div class="muted">Tambahkan data santri terlebih dahulu untuk melihat laporan otomatis.</div>'; return; }
+      var abs = appData.absensi.filter(function (a) { return a['Santri ID'] === sid; });
+      var hadir = abs.filter(function (a) { return a['Status'] === 'Hadir' || a['Status'] === 'Terlambat'; }).length;
+      var nil = appData.nilai.filter(function (n) { return n['Santri ID'] === sid; });
+      var avg = nil.length ? Math.round(nil.reduce(function (a, b) { return a + Number(b['Nilai Akhir'] || 0); }, 0) / nil.length) : 0;
+      var keu = appData.keuangan.filter(function (k) { return k['Santri ID'] === sid; });
+      var latestKeu = keu[keu.length - 1];
+      el('reportPaper').innerHTML =
+        '<div style="border-bottom:2px solid var(--brand);padding-bottom:12px;margin-bottom:14px;"><h3 style="font-size:18px;">Pondok Pesantren Tahfidh Anak Nur Yanbu&#39;ul Furqon Tersobo</h3><div class="muted">Laporan Perkembangan Santri · Otomatis dari Google Sheets</div></div>' +
+        '<p style="font-size:14px;margin-bottom:12px;"><b>' + esc(s['Nama Lengkap']) + '</b> (NIS ' + esc(s['NIS']) + ') · ' + esc(s['Kelas']) + ' · Wali: ' + esc(s['Nama Wali']) + '</p>' +
+        '<div class="grid-kpi">' +
+        '<div class="kpi-card kpi-em"><div class="kpi-label">Hadir</div><div class="kpi-value tabular">' + hadir + '</div></div>' +
+        '<div class="kpi-card kpi-te"><div class="kpi-label">Rata-rata Nilai</div><div class="kpi-value tabular" style="color:var(--brand);">' + avg + '</div></div>' +
+        '<div class="kpi-card kpi-em"><div class="kpi-label">Hafalan</div><div class="kpi-value tabular">' + esc(s['Hafalan (Juz)']) + ' Juz</div></div>' +
+        '<div class="kpi-card kpi-am"><div class="kpi-label">Status Keuangan</div><div class="kpi-value" style="font-size:18px;">' + esc(latestKeu ? latestKeu['Status'] : '-') + '</div></div></div>';
+      var msg = "Assalamu'alaikum Bapak/Ibu " + s['Nama Wali'] + '.\nLaporan SIM Santri - Pondok Pesantren Tahfidh Anak Nur Yanbu&#39;ul Furqon Tersobo\nNama: ' + s['Nama Lengkap'] + ' (' + s['Kelas'] + ')\n• Kehadiran: ' + hadir + ' kali hadir\n• Rata-rata Nilai: ' + avg + '\n• Hafalan: ' + s['Hafalan (Juz)'] + ' Juz\n• Keuangan: ' + (latestKeu ? latestKeu['Status'] + ' (' + rp(latestKeu['Total Bayar']) + '/' + rp(latestKeu['Total Tagihan']) + ')' : 'Belum tercatat') + '\nTerima kasih.';
+      el('repWaLink').href = waUrl(s['No WA Wali'], msg);
+      el('repAutoWaBtn').onclick = function () {
+        google.script.run.withSuccessHandler(function (r) { showAlert('appAlert', r.ok ? 'Pesan WhatsApp otomatis terkirim!' : r.detail, r.ok); }).withFailureHandler(function (err) { showAlert('appAlert', err.message, false); }).gsSendWa(currentUser.sessionToken, s['ID'], s['Nama Lengkap'], s['No WA Wali'], 'Laporan Bulanan', msg);
+      };
+    }
+
+    // Camera
+    function stopCam() {
+      if (camStream) { camStream.getTracks().forEach(function (t) { t.stop(); }); camStream = null; }
+      el('camVideo').classList.add('hidden'); el('snapCamBtn').classList.add('hidden'); el('openCamBtn').classList.remove('hidden');
+    }
+    el('openCamBtn').onclick = function () {
+      selfieDataUrl = ''; el('camPreview').classList.add('hidden'); el('retakeCamBtn').classList.add('hidden');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return showAlert('appAlert', 'Kamera tidak tersedia, gunakan Unggah Foto.', false);
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }).then(function (stream) {
+        camStream = stream; el('camVideo').srcObject = stream; el('camVideo').play();
+        el('camPlaceholder').classList.add('hidden'); el('camVideo').classList.remove('hidden');
+        el('openCamBtn').classList.add('hidden'); el('snapCamBtn').classList.remove('hidden');
+      }).catch(function () { showAlert('appAlert', 'Izin kamera ditolak. Silakan gunakan tombol Unggah Foto.', false); });
+    };
+    el('snapCamBtn').onclick = function () {
+      var video = el('camVideo'); var canvas = el('camCanvas'); var w = 480;
+      var h = Math.round((video.videoHeight / Math.max(1, video.videoWidth)) * w) || 360;
+      canvas.width = w; canvas.height = h; var ctx = canvas.getContext('2d');
+      ctx.save(); ctx.translate(w, 0); ctx.scale(-1, 1); ctx.drawImage(video, 0, 0, w, h); ctx.restore();
+      ctx.fillStyle = 'rgba(6,56,43,0.75)'; ctx.fillRect(0, h - 34, w, 34);
+      ctx.fillStyle = '#fff'; ctx.font = '600 12px sans-serif'; ctx.fillText(new Date().toLocaleString('id-ID') + ' · ' + el('attSession').value, 10, h - 12);
+      selfieDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      el('camPreview').src = selfieDataUrl; el('camPreview').classList.remove('hidden'); el('retakeCamBtn').classList.remove('hidden'); stopCam();
+    };
+    el('retakeCamBtn').onclick = function () { el('openCamBtn').click(); };
+    el('uploadSelfieInput').onchange = function (e) {
+      var file = e.target.files[0]; if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var canvas = el('camCanvas'); var scale = Math.min(1, 480 / img.width);
+          var w = Math.round(img.width * scale); var h = Math.round(img.height * scale);
+          canvas.width = w; canvas.height = h; var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h); ctx.fillStyle = 'rgba(6,56,43,0.75)'; ctx.fillRect(0, h - 34, w, 34);
+          ctx.fillStyle = '#fff'; ctx.font = '600 12px sans-serif'; ctx.fillText(new Date().toLocaleString('id-ID') + ' · ' + el('attSession').value, 10, h - 12);
+          selfieDataUrl = canvas.toDataURL('image/jpeg', 0.72); el('camPlaceholder').classList.add('hidden');
+          el('camPreview').src = selfieDataUrl; el('camPreview').classList.remove('hidden'); el('retakeCamBtn').classList.remove('hidden'); stopCam();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    // Forms
+    el('attForm').onsubmit = function (e) {
+      e.preventDefault(); var st = el('attStatus').value;
+      if ((st === 'Hadir' || st === 'Terlambat') && !selfieDataUrl) return showAlert('appAlert', 'Ambil foto selfie terlebih dahulu.', false);
+      el('attSubmitBtn').disabled = true;
+      google.script.run.withSuccessHandler(function (res) {
+        el('attSubmitBtn').disabled = false; if (!res.ok) return showAlert('appAlert', res.error, false);
+        selfieDataUrl = ''; el('camPreview').classList.add('hidden'); el('camPlaceholder').classList.remove('hidden'); el('retakeCamBtn').classList.add('hidden'); el('attNote').value = '';
+        el('attWaBox').innerHTML = 'Absensi tersimpan ke Google Sheets &amp; foto di Drive. <a target="_blank" rel="noreferrer" href="' + esc(waUrl(res.parentPhone, res.waMessage)) + '" style="font-weight:700;color:var(--brand);">Kirim WA Manual</a>';
+        el('attWaBox').classList.remove('hidden'); loadData();
+      }).withFailureHandler(function (err) { el('attSubmitBtn').disabled = false; showAlert('appAlert', err.message, false); }).gsAddAttendance(currentUser.sessionToken, {
+        santriId: currentUser.role === 'santri' ? currentUser.santriId : el('attSantri').value,
+        session: el('attSession').value, status: st, locationNote: el('attLocation').value.trim(), note: el('attNote').value.trim(), selfieDataUrl: selfieDataUrl,
+      });
+    };
+
+    el('ustadzForm').onsubmit = function (e) {
+      e.preventDefault(); el('uSubmitBtn').disabled = true;
+      google.script.run.withSuccessHandler(function (res) {
+        el('uSubmitBtn').disabled = false; if (!res || !res.ok) return showAlert('appAlert', (res && res.error) || 'Gagal menambah ustadz.', false);
+        el('ustadzForm').reset(); el('uTitle').value = 'Ustadz Pembina';
+        showAlert('appAlert', 'Akun ustadz pembina berhasil ditambahkan ke Spreadsheet.', true); loadData();
+      }).withFailureHandler(function (err) { el('uSubmitBtn').disabled = false; showAlert('appAlert', err.message, false); }).gsAddUstadz(currentUser.sessionToken, {
+        name: el('uName').value.trim(), username: el('uUser').value.trim(), phone: el('uPhone').value.trim(), title: el('uTitle').value.trim(), password: el('uPass').value,
+      });
+    };
+
+    el('santriForm').onsubmit = function (e) {
+      e.preventDefault(); var editId = el('sEditId').value.trim();
+      var payload = {
+        id: editId, nis: el('sNis').value.trim(), name: el('sName').value.trim(), gender: el('sGender').value,
+        birthDate: el('sBirthDate').value, kelas: el('sKelas').value, kamar: el('sKamar').value.trim(),
+        parentName: el('sParentName').value.trim(), parentPhone: el('sParentPhone').value.trim(), address: el('sAddress').value.trim(),
+        hafalanJuz: Number(el('sHafalan').value || 0), status: el('sStatus').value, password: el('sPass').value,
+      };
+      if (currentUser && currentUser.role === 'admin' && el('sUstadz')) payload.ustadzId = el('sUstadz').value;
+      el('sSubmitBtn').disabled = true;
+      var runner = google.script.run.withSuccessHandler(function (res) {
+        el('sSubmitBtn').disabled = false; if (!res || !res.ok) return showAlert('appAlert', (res && res.error) || 'Gagal menyimpan.', false);
+        resetSantriForm(); showAlert('appAlert', editId ? 'Perubahan data induk tersimpan.' : 'Data induk santri ditambahkan ke Spreadsheet.', true); loadData();
+      }).withFailureHandler(function (err) { el('sSubmitBtn').disabled = false; showAlert('appAlert', err.message, false); });
+      if (editId) runner.gsUpdateSantri(currentUser.sessionToken, payload); else runner.gsAddSantri(currentUser.sessionToken, payload);
+    };
+
+    el('importSantriCsv').onchange = function (e) {
+      var file = e.target.files[0]; if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var text = String(reader.result || '').replace(/^\uFEFF/, '');
+        var lines = text.split(/\r?\n/).filter(function (l) { return l.trim() !== ''; });
+        if (lines.length < 2) return showAlert('appAlert', 'File CSV minimal harus memiliki 1 baris header dan 1 baris data.', false);
+        var sep = lines[0].indexOf(';') >= 0 && lines[0].indexOf(',') < 0 ? ';' : ',';
+        var rows = lines.slice(1).map(function (line) {
+          var cols = line.split(sep).map(function (c) { return c.replace(/^"|"$/g, '').trim(); });
+          return { nis: cols[0] || '', name: cols[1] || '', gender: cols[2] || 'L', kelas: cols[3] || 'Kelas 1 SD', kamar: cols[4] || '-', parentName: cols[5] || '-', parentPhone: cols[6] || '', birthDate: cols[7] || '', address: cols[8] || '', hafalanJuz: Number(cols[9] || 0), status: cols[10] || 'Aktif' };
+        }).filter(function (r) { return r.nis && r.name; });
+        var defaultUstadzId = (currentUser && currentUser.role === 'admin' && el('sUstadz')) ? el('sUstadz').value : '';
+        google.script.run.withSuccessHandler(function (res) {
+          e.target.value = ''; if (!res || !res.ok) return showAlert('appAlert', (res && res.error) || 'Gagal impor CSV.', false);
+          showAlert('appAlert', 'Impor selesai: ' + res.added + ' ditambah, ' + res.updated + ' diperbarui.', true); loadData();
+        }).withFailureHandler(function (err) { e.target.value = ''; showAlert('appAlert', err.message, false); }).gsImportSantri(currentUser.sessionToken, rows, defaultUstadzId);
+      };
+      reader.readAsText(file);
+    };
+
+    el('gradeForm').onsubmit = function (e) {
+      e.preventDefault(); el('gSubmitBtn').disabled = true;
+      google.script.run.withSuccessHandler(function (res) {
+        el('gSubmitBtn').disabled = false; if (!res.ok) return showAlert('appAlert', res.error, false);
+        showAlert('appAlert', 'Nilai santri berhasil disimpan.', true); loadData();
+      }).withFailureHandler(function (err) { el('gSubmitBtn').disabled = false; showAlert('appAlert', err.message, false); }).gsAddGrade(currentUser.sessionToken, {
+        santriId: el('gSantri').value, subject: el('gSubject').value.trim(), category: el('gCat').value, semester: el('gSem').value.trim(),
+        tugas: Number(el('gTugas').value || 0), uts: Number(el('gUts').value || 0), uas: Number(el('gUas').value || 0), note: el('gNote').value.trim(),
+      });
+    };
+
+    el('finForm').onsubmit = function (e) {
+      e.preventDefault(); el('fSubmitBtn').disabled = true;
+      google.script.run.withSuccessHandler(function (res) {
+        el('fSubmitBtn').disabled = false; if (!res.ok) return showAlert('appAlert', res.error, false);
+        showAlert('appAlert', 'Data keuangan bulanan tersimpan & notifikasi WA diproses.', true); loadData();
+      }).withFailureHandler(function (err) { el('fSubmitBtn').disabled = false; showAlert('appAlert', err.message, false); }).gsAddFinance(currentUser.sessionToken, {
+        santriId: el('fSantri').value, month: el('fMonth').value, spp: Number(el('fSpp').value || 0), makan: Number(el('fMakan').value || 0),
+        saku: Number(el('fSaku').value || 0), other: Number(el('fOther').value || 0), paid: Number(el('fPaid').value || 0), method: el('fMethod').value,
+      });
+    };
+  </script>
 </body>
 </html>
